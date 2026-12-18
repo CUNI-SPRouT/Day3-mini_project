@@ -38,7 +38,7 @@ A research team has collected forest inventory data and started analyzing it, bu
 
 **Instead:**
 
-1. **Download** this repository as a ZIP file (green **Code** button, then **Download ZIP**)
+1. **Download** the project from its [latest release](https://github.com/CUNI-SPRouT/Day3-mini_project/releases/latest): under **Assets**, click **Source code (zip)**
 2. Extract it to your computer
 3. Follow the tasks below to initialize Git yourself
 
