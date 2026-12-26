@@ -93,7 +93,13 @@ Each problem is in different files, so your branches do not get in each other's 
 | **3** | `README.md` describes this exercise, not the project | Replace all its text with three lines of your own (see below) | `README.md` | `project-readme` |
 | **4** | A file made by a script is in the repository | Delete `plot_data_processed.csv` (once problem 2 is merged, `data_processing.R` makes it again) and add the line `Outputs/` to `.gitignore` | `plot_data_processed.csv`, `.gitignore` | `ignore-outputs` |
 
-**Problems 1 and 2:** make the folder `Outputs` first. A path then looks like this: `here::here("Outputs", "my_table.csv")`. The data files stay in the main folder: `here::here("my_data.csv")`. The new files in `Outputs/` appear among the changes until problem 4 is merged; do not commit them.
+**Problems 1 and 2:** add this line to your script, below the `library()` line. It makes the folder `Outputs` on every laptop where the script runs:
+
+```r
+dir.create(here::here("Outputs"), showWarnings = FALSE)
+```
+
+A path then looks like this: `here::here("Outputs", "my_table.csv")`. The data files stay in the main folder: `here::here("my_data.csv")`. The new files in `Outputs/` appear among the changes until problem 4 is merged; do not commit them.
 
 **Problem 3:** write one line for each point. `IMPORTANT_NOTES_READ_THIS.txt` and [Files Provided](#-files-provided) help.
 
@@ -131,7 +137,7 @@ If you have time, or after class:
 - `plot_data_processed.csv` - A table made by `data_processing.R`
 - `analysis.R` - Main analysis
 - `data_processing.R` - Summaries per plot
-- `visualization.R` - Figures
+- `visualization.R` - Figures; needs files that `analysis.R` and `data_processing.R` save, so it runs last
 - `helper_functions.R` - Functions that no script uses yet
 - `IMPORTANT_NOTES_READ_THIS.txt` - Important information buried in a text file
 - `project_TODO_list.txt` - The team's long list of tasks; you do not need it for the core
@@ -149,7 +155,7 @@ If you have time, or after class:
 
 The CSV files (`forest_inventory_data.csv`, `environmental_measurements_backup_old.csv`, `plot_data_processed.csv`) were generated for this exercise.
 
-The exercise text and these data files are licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0) and the R scripts under the MIT Licence; the SPROuT logo and Ondřej Mottl's personal photos are excluded. See [LICENSE.md](LICENSE.md). When reusing the material, credit: SPROuT: Science Powered through Reproducibility, Openness, and Teamwork (MB120C26), Ondřej Mottl and contributors, Charles University, with a link to https://cuni-sprout.github.io/.
+The exercise text and these data files are licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0) and the R scripts under the MIT Licence; the SPROuT logo and Ondřej Mottl's personal photos are excluded, and third-party material keeps its own terms. See [LICENSE.md](LICENSE.md). When reusing the material, credit: SPROuT: Science Powered through Reproducibility, Openness, and Teamwork (MB120C26), Ondřej Mottl and contributors, Charles University, with a link to https://cuni-sprout.github.io/.
 
 ## 📚 Related Resources
 
